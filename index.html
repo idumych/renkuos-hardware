@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenkuOS Hardware</title>
+<meta name="description" content="Hardware tested on RenkuOS: PCI and USB IDs, drivers, status, and the pull requests that hold each test.">
+<style>
+:root {
+	--bg: #f6f5f1; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6a64;
+	--line: #e2e0d8; --accent: #b3471d; --tab: #ffcb00;
+	--works: #1f7a3a; --works-bg: #e3f3e7; --partial: #8a5a00; --partial-bg: #fdf0d2;
+	--broken: #a3261b; --broken-bg: #fbe3df;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #161614; --panel: #1f1f1c; --text: #ecebe6; --muted: #a09e95;
+		--line: #34332e; --accent: #f0875a; --tab: #d9ad00;
+		--works: #7bd394; --works-bg: #1d3324; --partial: #f0c463; --partial-bg: #3a2f14;
+		--broken: #f19489; --broken-bg: #3d1f1b;
+	}
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+	font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+header { padding: 28px 0 8px; }
+.title { display: inline-block; background: var(--tab); color: #1d1d1b;
+	padding: 4px 14px 3px; border-radius: 3px 3px 0 0; font-weight: 700; font-size: 13px;
+	letter-spacing: .02em; }
+h1 { margin: 0; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line);
+	border-radius: 0 6px 6px 6px; font-size: 26px; }
+h1 small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+	padding: 8px 14px; min-width: 110px; }
+.stat b { display: block; font-size: 22px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+.controls input, .controls select { font: inherit; padding: 7px 10px; border-radius: 6px;
+	border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.controls input { flex: 1 1 260px; }
+.count { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.table { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+	cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+th[aria-sort="ascending"]::after { content: " ▲"; }
+th[aria-sort="descending"]::after { content: " ▼"; }
+tr:last-child td { border-bottom: 0; }
+td.id, td.drv { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: nowrap; }
+td.notes { color: var(--muted); font-size: 13px; min-width: 200px; }
+.sub { color: var(--muted); font-size: 12px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.works { color: var(--works); background: var(--works-bg); }
+.partial { color: var(--partial); background: var(--partial-bg); }
+.broken { color: var(--broken); background: var(--broken-bg); }
+td.prs { min-width: 150px; max-width: 230px; }
+.prs a { margin-right: 4px; white-space: nowrap; display: inline-block; }
+section { margin: 28px 0; }
+section h2 { font-size: 18px; margin: 0 0 8px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+	background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+footer { color: var(--muted); font-size: 13px; padding: 20px 0 40px; }
+@media (max-width: 720px) {
+	thead { display: none; }
+	table, tbody, tr, td { display: block; }
+	tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+	td { border: 0; padding: 2px 12px; }
+	td::before { content: attr(data-label) ": "; color: var(--muted); font-size: 12px; }
+	td.notes { min-width: 0; }
+	td.empty { display: none; }
+	td.prs { max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+	<span class="title">RenkuOS</span>
+	<h1>Hardware compatibility list
+		<small>Hardware someone has tested on RenkuOS, with its IDs, the driver that runs it, and the pull requests that hold the test.</small>
+	</h1>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="controls">
+	<input id="q" type="search" placeholder="Search: name, ID, driver, machine…" aria-label="Search">
+	<select id="f-class" aria-label="Class"><option value="">All classes</option></select>
+	<select id="f-status" aria-label="Status"><option value="">Any status</option></select>
+	<select id="f-arch" aria-label="Architecture"><option value="">Any architecture</option></select>
+	<select id="f-bus" aria-label="Bus"><option value="">Any bus</option></select>
+</div>
+<p class="count" id="count"></p>
+
+<div class="table">
+<table>
+	<thead><tr>
+		<th data-k="name">Device</th>
+		<th data-k="id">ID</th>
+		<th data-k="class">Class</th>
+		<th data-k="driver">Driver</th>
+		<th data-k="status">Status</th>
+		<th data-k="arch">Arch</th>
+		<th data-k="machine">Tested on</th>
+		<th data-k="notes">Notes</th>
+		<th data-k="prs">Evidence</th>
+	</tr></thead>
+	<tbody id="rows"><tr><td colspan="9">Loading…</td></tr></tbody>
+</table>
+</div>
+
+<section>
+	<h2>Add your hardware</h2>
+	<p>A device that isn't listed may still work: it means nobody has reported it yet. To add one:</p>
+	<ol>
+		<li>Boot a RenkuOS nightly and run <a href="hwreport.sh"><code>hwreport.sh</code></a>:
+			<code>sh hwreport.sh &gt; report.txt</code>. It lists every PCI and USB device with its IDs and the driver that claimed it, the loaded drivers, <code>/dev</code>, the <code>listdev</code> and <code>listusb</code> output, and draft rows for the list.</li>
+		<li>Try each device for its main job: play sound, join a network, read a disk.</li>
+		<li>Fill in the status of the draft rows you tried, and send them with the report in a pull request or issue to this repository.</li>
+	</ol>
+	<p>Full machine reports: <span id="reports"><a href="reports/qemu-x86_64.txt">QEMU x86_64</a></span>.
+		Raw data: <a href="devices.csv">devices.csv</a>.</p>
+</section>
+
+<footer>
+	Statuses: <span class="badge works">works</span> does its main job ·
+	<span class="badge partial">partial</span> works, with the limits in the notes ·
+	<span class="badge broken">broken</span> doesn't work.
+	Evidence links go to <a href="https://github.com/RenkuOS/Source">RenkuOS/Source</a> pull requests.
+	Source: <a href="https://github.com/idumych/renkuos-hardware">idumych/renkuos-hardware</a>.
+</footer>
+</div>
+
+<script>
+// RFC 4180 CSV: quoted fields may hold commas, newlines and "" for a quote.
+function parseCSV(text) {
+	const rows = [];
+	let row = [], field = "", quoted = false;
+	for (let i = 0; i < text.length; i++) {
+		const c = text[i];
+		if (quoted) {
+			if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+			else if (c === '"') quoted = false;
+			else field += c;
+		} else if (c === '"') quoted = true;
+		else if (c === ",") { row.push(field); field = ""; }
+		else if (c === "\n" || c === "\r") {
+			if (c === "\r" && text[i + 1] === "\n") i++;
+			row.push(field); rows.push(row); row = []; field = "";
+		} else field += c;
+	}
+	if (field !== "" || row.length) { row.push(field); rows.push(row); }
+	const header = rows.shift();
+	return rows.filter(r => r.length === header.length)
+		.map(r => Object.fromEntries(header.map((h, i) => [h, r[i]])));
+}
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const $ = id => document.getElementById(id);
+let data = [], sortKey = "name", sortDir = 1;
+
+function fill(select, key) {
+	[...new Set(data.map(r => r[key]).filter(Boolean))].sort()
+		.forEach(v => select.add(new Option(v, v)));
+}
+
+function render() {
+	const q = $("q").value.trim().toLowerCase();
+	const f = {class: $("f-class").value, status: $("f-status").value,
+		arch: $("f-arch").value, bus: $("f-bus").value};
+	const shown = data.filter(r =>
+		Object.entries(f).every(([k, v]) => !v || r[k] === v)
+		&& (!q || Object.values(r).join(" ").toLowerCase().includes(q)))
+		.sort((a, b) => sortDir * a[sortKey].localeCompare(b[sortKey], undefined, {numeric: true}));
+	$("count").textContent = `${shown.length} of ${data.length} devices`;
+	$("rows").innerHTML = shown.map(r => `<tr>
+		<td data-label="Device">${esc(r.name)}</td>
+		<td data-label="ID" class="id">${esc(r.id)}<div class="sub">${esc(r.bus)}${r.subsystem ? " · sub " + esc(r.subsystem) : ""}</div></td>
+		<td data-label="Class">${esc(r.class)}</td>
+		<td data-label="Driver" class="drv">${esc(r.driver) || '<span class="sub">unknown</span>'}</td>
+		<td data-label="Status"><span class="badge ${esc(r.status)}">${esc(r.status)}</span></td>
+		<td data-label="Arch">${esc(r.arch) || '<span class="sub">?</span>'}</td>
+		<td data-label="Tested on">${esc(r.machine) || '<span class="sub">not stated</span>'}</td>
+		<td data-label="Notes" class="notes${r.notes ? "" : " empty"}">${esc(r.notes)}</td>
+		<td data-label="Evidence" class="prs">${(r.prs.match(/\d+/g) || []).map(n =>
+			`<a href="https://github.com/RenkuOS/Source/pull/${n}">#${n}</a>`).join("")}</td>
+	</tr>`).join("") || '<tr><td colspan="9">No devices match.</td></tr>';
+	document.querySelectorAll("th").forEach(th =>
+		th.setAttribute("aria-sort", th.dataset.k === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+}
+
+function stats() {
+	const count = s => data.filter(r => r.status === s).length;
+	const machines = new Set(data.map(r => r.machine).filter(Boolean)).size;
+	$("stats").innerHTML = [
+		[data.length, "devices"], [count("works"), "work"], [count("partial"), "partly work"],
+		[count("broken"), "broken"], [machines, "test machines"],
+	].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+}
+
+fetch("devices.csv").then(r => r.text()).then(text => {
+	data = parseCSV(text);
+	fill($("f-class"), "class"); fill($("f-status"), "status");
+	fill($("f-arch"), "arch"); fill($("f-bus"), "bus");
+	stats(); render();
+}).catch(() => { $("rows").innerHTML = '<tr><td colspan="9">Could not load devices.csv.</td></tr>'; });
+
+["q", "f-class", "f-status", "f-arch", "f-bus"].forEach(id => $(id).addEventListener("input", render));
+document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+	sortDir = sortKey === th.dataset.k ? -sortDir : 1;
+	sortKey = th.dataset.k;
+	render();
+}));
+</script>
+</body>
+</html>

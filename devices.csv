@@ -1,0 +1,143 @@
+bus,id,subsystem,class,name,driver,status,arch,machine,notes,prs
+other,06cb:19ac,,input,Synaptics touchscreen,i2c_hid,partial,x86_64,Huawei MateBook X Pro MACHD-WFE9,Moves the pointer; a tap does not click,#804 #805 #807
+other,06cb:7a13,,input,Synaptics I2C HID touchpad,i2c_hid,works,x86_64,Dell XPS 15 9560,,#1019
+other,1013:4208,106b:5e00,audio,Cirrus Logic CS4208,hda,works,x86_64,"MacBook Pro 11,3",internal speakers need GPIO0 quirk,#1414
+other,10ec:0298,17aa:224b,audio,Realtek ALC298,hda,works,x86_64,Lenovo ThinkPad T470s,"internal mic, speakers, headphones work; external mic untested",#589
+other,10ec:0662,,audio,Realtek ALC662,hda,works,x86_64,HaikuBox,,#19
+other,1ab8:0001,,audio,Parallels HDA codec,hda,works,arm64,Parallels Desktop,record source menu tested; audio not listened to,#954
+other,27c6:01e0,,input,Goodix Precision Touchpad,i2c_hid,partial,x86_64,Huawei MateBook X Pro MACHD-WFE9,No right click in mouse mode,#804 #805 #806 #807
+other,BRCME88C,,storage,Raspberry Pi 4 BCM2711 EMMC2,bcm2711_emmc2,works,arm64,Raspberry Pi 4,SD cards switch to 50 MHz high speed,#1411
+other,DLGS7219,,audio,Dialog DA7219 codec,amd_acp,works,x86_64,Acer Chromebook Kasumi,Used for speaker clocks; headphone output not supported,#235
+other,ELAN06FA,,input,ELAN touchpad,i2c_hid,works,x86_64,Lenovo IdeaPad Slim 3i,,#1569
+other,GODX0911,,input,Goodix GT9271 touch screen,i2c_goodix,works,,Teclast X98 Air III,,#1037
+other,INT34C5,,other,Intel Tiger Lake-LP GPIO controller,i2c_hid,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,Used as the i2c_hid input-ready line,#806
+other,INTC1055,,other,Intel Alder Lake-P GPIO controller,i2c_hid,works,x86_64,Dell XPS 15 9520,Touchpad input ready line read; tested build predates review changes,#513
+other,KXCJ9000,,sensor,Kionix KXCJK-1013 accelerometer,kionix_accel,works,,Teclast X98 Air III,,#1259
+other,LEN2050,,input,Synaptics InterTouch touchpad,,works,x86_64,Lenovo ThinkPad X270,Runs over SMBus Host Notify,#381 #507
+other,PRL4010,,storage,Parallels virtual AHCI controller,ahci,works,arm64,Parallels Desktop 27.1 (Apple Silicon),,#559
+pci,1002:6658,,graphics,AMD Radeon R7 260X (Bonaire),radeon_hd,works,x86_64,Supermicro X11SSH-LN4F,5 s AtomBIOS BlankCRTC stall on every mode set; no HDMI audio,#45 #282 #301 #303 #318 #370 #468
+pci,1002:6739,,graphics,Sapphire Radeon HD 6850 (Barts),radeon_hd,works,x86_64,Supermicro X11SSH-LN4F,,#303 #313 #318 #370
+pci,1002:6778,,graphics,AMD Radeon HD 7470 (Caicos),radeon_hd,partial,x86_64,Supermicro Test Desktop,no picture at 16 bits over DisplayPort,#1162
+pci,1002:683d,,graphics,AMD Radeon HD 7770 (Cape Verde),radeon_hd,works,x86_64,Supermicro Test Desktop,HDMI tested,#904 #1162
+pci,1002:683d,,graphics,MSI Radeon HD 7770 (Cape Verde),radeon_hd,works,x86_64,Supermicro X11SSH-LN4F,No HDMI audio,#468
+pci,1002:68f9,,graphics,"PowerColor AX5450 (Radeon HD 5450, Cedar)",radeon_hd,works,x86_64,,Tested over HDMI at 1920x1200,#45
+pci,1002:98e4,,audio,AMD Stoney Ridge ACP 2.2 (speakers),amd_acp,works,x86_64,Acer Chromebook Kasumi,Speakers only; headphones and microphones not supported; 48 kHz 16-bit,#235
+pci,1002:98e4,,graphics,AMD Stoney Ridge (A4-9120C),radeon_hd,works,x86_64,Acer Chromebook Kasumi,Needs the amdgpu Stoney firmware; 3D through Mesa radeonsi; no GPU reset after a hang,#337 #420 #421 #435 #739 #740 #741 #742 #743 #744 #745 #746 #747 #748 #749
+pci,1033:00e0,,usb-host,NEC uPD72010x EHCI,ehci,works,x86_64,HaikuBox,,#59
+pci,10de:0fe9,,graphics,NVIDIA GeForce GT 750M Mac Edition,framebuffer,works,x86_64,"MacBook Pro 11,3",EFI GOP framebuffer only; Intel iGPU deliberately not bound,#1354
+pci,1106:3483,,usb-host,VIA VL805 xHCI,xhci,works,riscv64,Milk-V Mars,Needs plda to power PCIe0 left off by firmware,#491 #541 #990
+pci,14c3:0616,,wifi,MediaTek RZ616 (MT7922),mediatekwifi,works,x86_64,Desktop (MSI board),Scan while associated fails; 2.4 GHz and roaming untested,#886
+pci,14c3:7920,103c:8dd3,wifi,MediaTek MT7920,mediatekwifi,partial,x86_64,Supermicro X11SSH-LN4F,Needs the firmware package; no background scan or roaming; 2.4 GHz untested,#163 #164 #165 #166 #173 #174 #175 #176 #177
+pci,14c3:7922,,wifi,MediaTek MT7922,mediatekwifi,works,x86_64,,Only WPA2-PSK on 2.4 GHz tested; needs the firmware package,#470 #471 #472 #473 #474
+pci,14c3:7922,,wifi,MediaTek MT7922,mediatekwifi,works,x86_64,GEEKOM XT12 Pro,Needs firmware package revision 20260309-2,#658
+pci,14e4:4353,,wifi,Broadcom BCM43224,broadcom43xxn,works,x86_64,"MacBook 7,1",WPA2 on 5 GHz; tested from an unpackaged build,#134 #136
+pci,14e4:43a0,,wifi,Broadcom BCM4360,,works,x86_64,"MacBook Pro 11,3",Tested 5 GHz VHT80 with WPA2-CCMP,#1355
+pci,1556:1111,,bridge,StarFive JH7110 PLDA PCIe root port,plda,works,riscv64,Milk-V Mars,Needs U-Boot pci enum to bring the port up,#491
+pci,168c:003e,11ad:0807,wifi,Qualcomm Atheros QCA6174,atheros10kwifi,works,x86_64,Acer Chromebook Kasumi,Needs the QCA6174 firmware; AP and monitor modes untested,#199 #200 #230 #283
+pci,1912:0014,,usb-host,Renesas uPD720201 xHCI,xhci,works,x86_64,,,#9 #58 #71 #84
+pci,1912:0014,,usb-host,Renesas uPD720201 xHCI,xhci,works,x86_64,HaikuBox,,#54 #72 #99
+pci,1987:5012,,storage,Phison E12 NVMe,nvme_disk,works,x86_64,Supermicro Test Desktop,read-only admin pass-through tested,#346 #366
+pci,1af4:1000,,network,virtio-net (legacy),virtio_net,works,arm64,QEMU,"legacy mode, queues below 4 GB",#560 #723
+pci,1af4:1000,,network,virtio-net,virtio_net,works,x86,QEMU,,#432
+pci,1af4:1000,,network,virtio-net,virtio_net,works,x86_64,QEMU,modern and legacy modes,#432 #560 #723
+pci,1af4:1000,1ab8:0001,network,Parallels virtio-net (legacy),virtio_net,works,arm64,Parallels Desktop,64-bit BAR untested,#560
+pci,1af4:1002,,other,virtio-balloon,virtio_balloon,works,x86,QEMU,,#432
+pci,1af4:1002,,other,virtio-balloon,virtio_balloon,works,x86_64,QEMU,,#432
+pci,1af4:1004,,storage,Red Hat Virtio SCSI,virtio_scsi,works,x86,Proxmox (QEMU 11.1.3),Disks at LUNs other than 0 now found,#1613
+pci,1af4:1004,,storage,Red Hat Virtio SCSI,virtio_scsi,works,x86_64,Proxmox (QEMU 11.1.3),Disks at LUNs other than 0 now found,#1613
+pci,1af4:1004,,storage,QEMU virtio-scsi (transitional),virtio_scsi,works,arm64,QEMU,Booted ISO from virtio-scsi CD,#560
+pci,1af4:1004,,storage,virtio-scsi,virtio_scsi,works,x86,QEMU,,#432 #1616
+pci,1af4:1004,,storage,virtio-scsi,virtio_scsi,works,x86_64,QEMU,,#432 #1616
+pci,1af4:1005,,other,virtio-rng,virtio_rng,works,x86,QEMU,,#432
+pci,1af4:1005,,other,virtio-rng,virtio_rng,works,x86_64,QEMU,,#432
+pci,1af4:1041,,network,virtio-net (modern),virtio_net,works,x86_64,QEMU,,#1029
+pci,1af4:1042,,storage,virtio-blk (modern),virtio_block,works,x86_64,QEMU,,#1029
+pci,1af4:1050,,graphics,virtio-gpu-pci,virtio_gpu,works,,QEMU,QEMU virt machine,#567
+pci,1af4:1050,,graphics,QEMU virtio-gpu-pci,virtio_gpu,works,arm64,QEMU,Tested on QEMU 9.1.2 virt; Parallels untested,#568
+pci,1af4:1050,,graphics,virtio-vga,virtio_gpu,works,x86,QEMU,,#432
+pci,1af4:1050,,graphics,virtio-vga,virtio_gpu,works,x86_64,QEMU,,#432
+pci,1af4:1050,1ab8:0010,graphics,virtio-gpu,virtio_gpu,works,arm64,Parallels Desktop,,#567
+pci,1af4:1052,,input,virtio tablet and keyboard,virtio_input,works,x86,QEMU,,#432
+pci,1af4:1052,,input,virtio tablet and keyboard,virtio_input,works,x86_64,QEMU,,#432
+pci,1b36:0010,,storage,QEMU NVMe controller,nvme_disk,works,,QEMU,,#346 #366
+pci,1c5c:1285,,storage,SK hynix PC300 NVMe,nvme_disk,works,x86_64,Dell XPS 15 9560,Needs the APST and ASPM quirks these PRs add,#956 #1678
+pci,8086:0046,,graphics,Intel HD Graphics (Ironlake),intel_extreme,works,x86_64,Sony Vaio VPCEB3K1E,LVDS panel via VBT fallback; power-off warning logged on each mode set,#640
+pci,8086:041a,,graphics,Intel Haswell GT2 Server HD P4600,intel_extreme,partial,x86_64,HP EliteDesk 800 G1 SFF,Only firmware-lit outputs at firmware clock; other pixel clocks out of range,#149
+pci,8086:0d26,,graphics,Intel Iris Pro 5200 (Haswell GT3e),intel_extreme,works,x86_64,"MacBook Pro 11,2",eDP panel scaling and external HDMI tested,#1443 #1565
+pci,8086:0f31,,graphics,Intel Valleyview graphics,intel_extreme,partial,,Teclast X98 Air III,HDMI works; the built-in eDP panel stays dark,#710 #1032 #1036 #1037
+pci,8086:0f43,,i2c,Intel Bay Trail I2C controller,pch_i2c,works,,Teclast X98 Air III,,#1259
+pci,8086:1576,,bridge,Intel Thunderbolt bridge (Alpine Ridge),pci,works,x86_64,Dell XPS 15 9560,"Needs #992, #1013 and #1021 for devices behind it",#1043
+pci,8086:15b5,,usb-host,Intel DSL6340 Alpine Ridge xHCI,xhci,partial,x86_64,Dell XPS 15 9560,Port dead after last device unplugged until reboot; needs PCI hotplug,#1043
+pci,8086:24fd,,wifi,Intel Wireless 8265,idualwifi7260,works,x86_64,Lenovo ThinkPad T470s,Roaming in mesh tested; ping loss before switches,#584 #597
+pci,8086:27c8,,usb-host,Intel ICH7 UHCI,uhci,works,x86,Lenovo ThinkPad T60,,#737
+pci,8086:2922,,storage,QEMU ICH9 AHCI,ahci,works,arm64,QEMU,,#559
+pci,8086:2922,,storage,QEMU ICH9 AHCI,ahci,works,x86_64,QEMU,,#559
+pci,8086:293e,1ab8:0400,audio,Intel ICH9 HD Audio (Parallels),hda,works,arm64,Parallels Desktop,audio output not listened to,#954
+pci,8086:293e,1ab8:0400,audio,Intel ICH9 HD Audio (codec 1ab8:0001),hda,works,arm64,Parallels Desktop 27.1 (Apple M1 Max),Boost slider has no effect; playback not listened to after change,#641
+pci,8086:3a02,,storage,Intel ICH10 AHCI,ahci,works,x86_64,HP Compaq 8000 Elite,,#85
+pci,8086:3a6a,,usb-host,Intel ICH10 EHCI,ehci,works,x86_64,HaikuBox,,#13
+pci,8086:3a6a,,usb-host,Intel ICH10 EHCI,ehci,works,x86_64,HP Compaq 8000 Elite,,#85
+pci,8086:3a6c,,usb-host,Intel ICH10 EHCI,ehci,works,x86_64,HaikuBox,,#13
+pci,8086:3a6c,,usb-host,Intel ICH10 EHCI,ehci,works,x86_64,HP Compaq 8000 Elite,,#85
+pci,8086:4238,,wifi,Intel Centrino Ultimate-N 6300,iprowifi4965,works,x86_64,Lenovo ThinkPad X230,,#168
+pci,8086:46a6,,graphics,Intel Alder Lake-P GT2,intel_extreme,works,x86_64,GEEKOM XT12 Pro,external monitor brightness over DDC/CI via HDMI,#660
+pci,8086:46d1,,graphics,Intel Alder Lake-N GT2,intel_extreme,works,x86_64,,HDMI and dual-monitor combine tested; native DP link training untested,#433
+pci,8086:46d4,,graphics,Intel Alder Lake-N (N150),intel_extreme,works,x86_64,Intel N150 laptop,MIPI DSI panel; page flipping without tearing,#433 #454
+pci,8086:4d79,,i2c,Intel Wildcat Lake I2C,pch_i2c,works,x86_64,Lenovo IdeaPad Slim 3i,,#1569
+pci,8086:51e9,,i2c,Intel Alder Lake PCH Serial IO I2C #1,pch_i2c,works,x86_64,Dell XPS 15 9520,,#513
+pci,8086:9a49,,graphics,Intel Tiger Lake-LP Iris Xe,intel_extreme,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,"eDP keeps BIOS link, no link training; brightness untested; no overlay",#811 #944
+pci,8086:9d23,,smbus,Intel Sunrise Point-LP SMBus,i801_smbus,works,x86_64,Lenovo ThinkPad X270,,#381
+pci,8086:9d2f,,usb-host,Intel Sunrise Point-LP xHCI,xhci,works,x86_64,Lenovo laptop (Core i7-7500U),,#529
+pci,8086:9d2f,,usb-host,Intel Sunrise Point-LP xHCI,xhci,works,x86_64,Lenovo ThinkPad T470s,,#535 #591 #682
+pci,8086:9d31,,sensor,Intel Sunrise Point-LP thermal subsystem,pch_thermal,works,x86_64,Lenovo ThinkPad X270,,#550
+pci,8086:9d60,,i2c,Intel Sunrise Point-LP I2C,pch_i2c,works,x86_64,Lenovo ThinkPad X270,,#507
+pci,8086:9d61,,i2c,Intel Sunrise Point-LP I2C,pch_i2c,works,x86_64,Lenovo ThinkPad X270,,#507
+pci,8086:9d71,,audio,Intel Sunrise Point-LP HD Audio,hda,works,x86_64,Lenovo ThinkPad T470s,Realtek ALC298 codec,#589
+pci,8086:a0c8,,audio,Intel Tiger Lake-LP HDA (Realtek ALC256),hda,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,HDMI/DisplayPort audio unsupported,#941
+pci,8086:a0e8,,i2c,Intel Tiger Lake-LP Serial IO I2C,pch_i2c,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,,#785 #804 #805 #806
+pci,8086:a0e9,,i2c,Intel Tiger Lake-LP Serial IO I2C,pch_i2c,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,,#785 #804 #805 #806
+pci,8086:a12f,,usb-host,Intel xHCI,xhci,works,x86_64,Dell XPS 15 9560,,#759 #995
+usb,046a:c114,,input,CHERRY DW 9100 Slim,usb_hid,works,x86_64,Lenovo laptop (Core i7-7500U),buttons in a separate HID report,#529
+usb,046d:08e5,,audio,Logitech C920 microphone,usb_audio,works,x86_64,Lenovo ThinkPad T470s,Recording only tested,#590 #591 #682
+usb,046d:08e5,,camera,Logitech C920,usb_webcam,works,x86_64,Lenovo ThinkPad T470s,640x480 and 1280x720,#534 #535 #549
+usb,046d:c52b,,input,Logitech Unifying Receiver,usb_hid,works,x86_64,Lenovo laptop (Core i7-7500U),tested with M310 mouse and K540 keyboard,#529
+usb,0499:1000,,midi,Yamaha UX-256,usb_midi,works,,,16 ports; tested on OHCI,#18 #25
+usb,04ca:7066,,camera,Lite-On built-in camera,usb_webcam,works,x86_64,Lenovo ThinkPad T470s,640x480 and 1280x720,#534 #535 #549
+usb,054c:002c,,storage,Sony USB-FDU floppy drive,usb_disk,works,x86_64,,"Tested on xHCI, OHCI and UHCI",#1170 #1171
+usb,054c:002c,,storage,Sony USB-FDU floppy drive,usb_disk,works,,QEMU,Passed through on qemu-xhci,#1171
+usb,0582:0009,,midi,Edirol UM-1S,usb_midi,works,,,"Advanced mode; 1 port, on OHCI",#22
+usb,058f:6387,,storage,Alcor Micro Flash Drive,usb_disk,works,x86_64,Lenovo ThinkPad X280,,#1155
+usb,05ac:0262,,input,Apple Internal Keyboard,usb_hid,works,x86_64,"MacBook Pro 11,2",Final default Fn mode not retested on hardware,#1437
+usb,05ac:0263,,input,Apple Internal Keyboard / Trackpad (Wellspring 7),usb_hid,works,x86_64,"MacBook Pro 11,2",,#1434
+usb,05ac:8289,,bluetooth,Broadcom BCM20702B0,h2generic,works,x86_64,"MacBook Pro 11,2",inquiry and name lookup tested,#1468
+usb,05e3:0610,,other,Genesys GL3523 hub (USB 2.0),,works,x86_64,,Stalls one control request at enumeration; now recovered,#9 #84
+usb,05e3:0626,,other,Genesys GL3523 hub (USB 3.0),usb,works,x86_64,,"Runs at SuperSpeed; stalls one control request at enumeration, recovered",#9 #71 #84
+usb,06f8:b101,,audio,Hercules DJ Console RMX,usb_audio,works,x86_64,,Tested on UHCI,#52 #53 #93 #101 #102
+usb,06f8:b101,,audio,Hercules DJ Console RMX,usb_audio,works,x86_64,HaikuBox,"4 ch 16-bit, tested on UHCI and OHCI",#49 #61 #89 #99 #100
+usb,06f8:b101,,audio,Hercules DJ Console RMX,usb_audio,works,x86,Lenovo ThinkPad T60,Reappears as a second node after halt recovery,#737
+usb,06f8:b113,,audio,Hercules DJConsole Rmx2,usb_audio,works,x86_64,,,#58 #84 #91 #101
+usb,06f8:b113,,audio,Hercules DJConsole Rmx2,usb_audio,works,x86_64,HaikuBox,Tested on EHCI and xHCI,#57 #59 #60 #61 #90 #93 #99 #100 #102 #890
+usb,0781:5567,,storage,SanDisk Cruzer Blade,usb_disk,works,arm,Toshiba AC100,,#1067 #1068 #1069 #1070
+usb,08e4:0183,,audio,Pioneer DDJ-SR,usb_audio,works,x86_64,,Tested on UHCI,#52 #53
+usb,08e4:0183,,audio,Pioneer DDJ-SR,usb_audio,works,x86_64,HaikuBox,"4 ch 24-bit; tested on UHCI, OHCI and xHCI",#49 #50 #61 #100 #875
+usb,0bc2:ab26,,storage,Seagate Backup Plus Slim,usb_disk,works,x86_64,Dell XPS 15 9560,On Alpine Ridge USB-C port,#1043
+usb,0db0:822b,,wifi,MSI RT3070,ralinkwifi,works,arm,Toshiba AC100,User report; loads the RT2870 firmware,#1131
+usb,0db0:a871,,bluetooth,CSR BC4 Bluetooth adapter,h2generic,works,arm,Toshiba AC100,32-bit ARM; HID and A2DP tested,#252 #396 #481 #582 #999 #1000 #1001 #1003 #1004
+usb,0e8d:1887,,storage,HL-DT-ST GP65NB60 DVD writer (MediaTek bridge),usb_disk,works,x86_64,Dell XPS 15 9560,"About 1 in 1000 audio CD frames read error, likely the drive",#759 #995
+usb,1397:0508,,audio,Behringer UMC204HD,usb_audio,works,x86_64,Laptop (Core i7-3610QM),,#247 #249 #256 #258 #260 #272 #273 #298 #299 #300 #321 #326 #404 #405
+usb,154e:5002,,midi,Denon DN-HC4500,usb_midi,works,,,,#11 #17 #25
+usb,154e:5002,,audio,Denon DN-HC4500,usb_audio,works,x86_64,,Playback timing checked; audio quality not judged by ear,#23 #42
+usb,154e:5002,,audio,Denon DN-HC4500,usb_audio,works,x86_64,HaikuBox,"4 ch, 44.1/48/96 kHz on EHCI and xHCI",#19 #40 #41 #54 #59 #60 #61
+usb,154e:5004,,audio,Denon DN-HD2500,usb_audio,works,x86_64,HaikuBox,,#54 #59 #60 #61
+usb,17a0:0210,,audio,Samson StudioGT,usb_audio,works,x86_64,,Tested on UHCI and xHCI,#102
+usb,17a0:0210,,audio,Samson StudioGT,usb_audio,works,x86_64,HaikuBox,,#99
+usb,1bcf:0001,,camera,AUKEY PC-LM1E,usb_webcam,works,riscv64,Milk-V Mars,YUY2 and MJPEG at 320x240,#990 #991
+usb,1bcf:0001,,audio,AUKEY PC-LM1E microphone,usb_audio,partial,arm,Toshiba AC100,"reattach after quick replug can fail, mic silent until replug",#1046
+usb,1bcf:0001,,camera,AUKEY PC-LM1E,usb_webcam,works,arm,Toshiba AC100,YUY2 at 320x240; MJPEG untested,#990 #991 #1017 #1052 #1298
+usb,20b1:2018,,audio,NUX USB Audio 2.0,usb_audio,works,x86_64,Laptop (Core i7-3610QM),,#247 #248 #249 #250 #256 #258 #260 #321 #326 #404
+usb,21c4:0809,,storage,Lexar USB drive,usb_disk,works,x86_64,,,#9 #71 #101
+usb,21c4:0809,,storage,Lexar USB stick,usb_disk,works,x86_64,HP Compaq 8000 Elite,Tested on ICH10 EHCI,#85
+usb,2b7e:128f,,camera,Huawei built-in camera,usb_webcam,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,high-bandwidth isochronous endpoint,#940 #943 #986 #990 #991
+usb,4c4a:4155,,audio,Jieli UAC1 audio device,usb_audio,works,x86_64,,Only enumeration tested,#71
+usb,8087:0026,,bluetooth,Intel AX201 Bluetooth,h2generic,works,x86_64,Huawei MateBook X Pro MACHD-WFE9,controller comes up; no pairing tested,#940
+usb,8087:0a2b,,bluetooth,Intel Wireless 8260 Bluetooth,h2generic,works,x86_64,Lenovo ThinkPad X270,Needs the intel_bluetooth_firmwares package,#1031

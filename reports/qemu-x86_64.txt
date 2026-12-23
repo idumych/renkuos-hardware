@@ -1,0 +1,124 @@
+# RenkuOS hardware report
+# Haiku shredder R1~beta6+development hrev60072+398 Oct 28 2026 10:54 x86_64 x86_64 Haiku
+# 2026-12-23 00:22 UTC
+# CPU #0: "Intel(R) N150"
+
+## Devices and drivers
+# bus  vendor:device  class  driver  name
+pci  8086:1237  bridge  -  Intel Corporation 440FX - 82441FX PMC [Natoma]
+pci  8086:7000  bridge  -  Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+pci  8086:7010  storage  busses/ata/generic_ide_pci/driver_v1  Intel Corporation 82371SB PIIX3 IDE [Natoma/Triton II]
+pci  8086:7113  bridge  -  Intel Corporation 82371AB/EB/MB PIIX4 ACPI
+pci  1234:1111  graphics  vesa  
+pci  8086:2922  storage  busses/scsi/ahci/driver_v1  Intel Corporation 82801IR/IO/IH (ICH9R/DO/DH) 6 port SATA Controller [AHCI mode]
+pci  8086:100e  network  ipro1000  Intel Corporation 82540EM Gigabit Ethernet Controller
+pci  8086:2668  audio  hda  Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller
+pci  1b36:000d  usb-host  busses/usb/xhci/pci/driver_v1  Red Hat, Inc. QEMU XHCI Host Controller
+usb  0627:0001  input  -  Adomax Technology Co., Ltd QEMU Tablet
+
+# '-': no driver in the device tree. USB drivers and some graphics
+# drivers (vesa, framebuffer) never appear there: see the loaded
+# drivers and /dev below.
+
+## Drivers loaded in the kernel
+drivers/disk/virtual/ram_disk
+drivers/dev/pty
+drivers/dev/dprintf
+drivers/dev/console
+drivers/dev/null
+bus_managers/random
+drivers/power/acpi_button
+drivers/dev/net/ipro1000
+drivers/dev/graphics/vesa
+bus_managers/ps2
+drivers/dev/input/usb_hid
+drivers/dev/audio/hmulti/hda
+drivers/dev/bus/usb_raw
+drivers/dev/misc/mem
+drivers/dev/misc/poke
+drivers/dev/misc/nvmm
+
+## /dev
+/dev/acpi/call
+/dev/acpi/namespace
+/dev/audio/hmulti/hda/0
+/dev/bus/usb/0/4
+/dev/bus/usb/0/hub
+/dev/bus/usb/raw
+/dev/disk/scsi/2/0/0/raw
+/dev/disk/virtual/ram/control
+/dev/full
+/dev/graphics/vesa
+/dev/input/keyboard/at/0
+/dev/input/mouse/ps2/intelli_0
+/dev/input/tablet/usb/0
+/dev/mem
+/dev/misc/mem
+/dev/misc/nvmm
+/dev/misc/poke
+/dev/net/ipro1000/0
+/dev/power/button/power_fixed
+
+## listdev
+
+device Bridge (Host bridge) [6|0|0]
+  vendor 8086: Intel Corporation
+  device 1237: 440FX - 82441FX PMC [Natoma]
+
+device Bridge (ISA bridge) [6|1|0]
+  vendor 8086: Intel Corporation
+  device 7000: 82371SB PIIX3 ISA [Natoma/Triton II]
+
+device Mass storage controller (IDE interface, ISA Compatibility mode- [1|1|80]
+  vendor 8086: Intel Corporation
+  device 7010: 82371SB PIIX3 IDE [Natoma/Triton II]
+
+device Bridge [6|80|0]
+  vendor 8086: Intel Corporation
+  device 7113: 82371AB/EB/MB PIIX4 ACPI
+
+device Display controller (VGA compatible controller, VGA controller) [3|0|0]
+  vendor 1234: Unknown
+  device 1111: Unknown
+
+device Mass storage controller (SATA controller, AHCI 1.0) [1|6|1]
+  vendor 8086: Intel Corporation
+  device 2922: 82801IR/IO/IH (ICH9R/DO/DH) 6 port SATA Controller [AHCI mode]
+
+device Network controller (Ethernet controller) [2|0|0]
+  vendor 8086: Intel Corporation
+  device 100e: 82540EM Gigabit Ethernet Controller
+
+device Multimedia controller (Audio device) [4|3|0]
+  vendor 8086: Intel Corporation
+  device 2668: 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller
+
+device Serial bus controller (USB controller, XHCI) [c|3|30]
+  vendor 1b36: Red Hat, Inc.
+  device 000d: QEMU XHCI Host Controller
+
+   device Hub (Unused, Full speed (or root) hub) [9|0|0]
+     vendor 0000: Unknown
+     device 0000: Unknown
+
+      device Human Interface Device (No Subclass, None) [3|0|0]
+        vendor 0627: Adomax Technology Co., Ltd
+        device 0001: QEMU Tablet
+
+## listusb
+0627:0001 /dev/bus/usb/0/4 "Adomax Technology Co., Ltd" "QEMU Tablet" ver. 0000
+0000:0000 /dev/bus/usb/0/hub "HAIKU Inc." "XHCI RootHub" ver. 0300
+
+## Draft rows for devices.csv
+# Keep the devices you tested, fill in status (works, partial, broken),
+# machine and notes, then run check.py --sort.
+pci,8086:1237,,bridge,"Intel Corporation 440FX - 82441FX PMC [Natoma]",,,x86_64,,,
+pci,8086:7000,,bridge,"Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]",,,x86_64,,,
+pci,8086:7010,,storage,"Intel Corporation 82371SB PIIX3 IDE [Natoma/Triton II]",generic_ide_pci,,x86_64,,,
+pci,8086:7113,,bridge,"Intel Corporation 82371AB/EB/MB PIIX4 ACPI",,,x86_64,,,
+pci,1234:1111,,graphics,"",vesa,,x86_64,,,
+pci,8086:2922,,storage,"Intel Corporation 82801IR/IO/IH (ICH9R/DO/DH) 6 port SATA Controller [AHCI mode]",ahci,,x86_64,,,
+pci,8086:100e,,network,"Intel Corporation 82540EM Gigabit Ethernet Controller",ipro1000,,x86_64,,,
+pci,8086:2668,,audio,"Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller",hda,,x86_64,,,
+pci,1b36:000d,,usb-host,"Red Hat, Inc. QEMU XHCI Host Controller",xhci,,x86_64,,,
+usb,0627:0001,,input,"Adomax Technology Co., Ltd QEMU Tablet",,,x86_64,,,
